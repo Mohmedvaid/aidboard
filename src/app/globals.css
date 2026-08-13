@@ -1,1 +1,231 @@
 @import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Tailwind's own scales are cleared before anything is declared.
+
+   The point is not tidiness. With the default palette and spacing ramp gone,
+   `bg-blue-500` and `p-4` do not resolve to anything, so a hardcoded design
+   value fails to compile instead of quietly shipping. Everything below is the
+   complete vocabulary this interface is allowed to use.
+   --------------------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --font-weight-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+  --spacing: initial;
+  --spacing-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --aspect-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+
+  /* --- surface and text -------------------------------------------------- */
+  --color-paper: #f7f6f1;
+  --color-paper-hover: #fbfaf7;
+  --color-card: #ffffff;
+  --color-rule: #e4e1d8;
+  --color-ink: #17181f;
+  --color-soft: #63667a;
+  --color-faint: #8e90a2;
+  --color-on-fill: #ffffff;
+
+  /* --- status ------------------------------------------------------------
+     One hue per status, each with a soft companion. The fills carry quantity
+     in the money bar; the soft tones carry status tags. Every fill is paired
+     with a word in the UI, because colour never carries meaning alone. */
+  --color-green: #1e6e52;
+  --color-green-soft: #e6f0eb;
+  --color-teal: #3f9179;
+  --color-indigo: #2f3aae;
+  --color-indigo-soft: #ebecf9;
+  --color-indigo-rule: #d5d8f3;
+  --color-indigo-ink: #3f4262;
+  --color-rust: #b23a2e;
+  --color-rust-soft: #faebe8;
+  --color-slate: #9ea1b4;
+  --color-mute-soft: #f0f0f3;
+
+  /* --- type -------------------------------------------------------------- */
+  --font-display: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-base--line-height: 1.5;
+  --text-md: 15px;
+  /* The hero figure is the one element that scales with the viewport: it is
+     the single number the screen exists to show, so it takes the space it can
+     get without ever outgrowing a 375px phone. */
+  --text-figure: clamp(44px, 7vw, 68px);
+  --text-figure--line-height: 1;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --tracking-figure: -0.035em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-micro: -0.005em;
+  --tracking-wide: 0.02em;
+  --tracking-caps: 0.09em;
+
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+
+  /* --- space ------------------------------------------------------------- */
+  --spacing-hair: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 6px;
+  --spacing-md: 8px;
+  --spacing-lg: 10px;
+  --spacing-xl: 12px;
+  --spacing-2xl: 14px;
+  --spacing-3xl: 16px;
+  --spacing-4xl: 18px;
+  --spacing-5xl: 24px;
+  --spacing-6xl: 28px;
+  --spacing-7xl: 32px;
+  --spacing-8xl: 44px;
+  --spacing-9xl: 72px;
+
+  /* --- shape ------------------------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+  --radius-xl: 10px;
+  --radius-full: 999px;
+
+  --border-width-hair: 1.5px;
+
+  /* --- motion ------------------------------------------------------------ */
+  --duration-quick: 120ms;
+  --duration-base: 150ms;
+  --duration-slow: 180ms;
+  --ease-standard: ease;
+
+  /* --- layout ------------------------------------------------------------
+     Two breakpoints, both taken from the prototype: the application row goes
+     from two columns to five at 720, and the page goes one column to two at
+     860. Nothing else changes width. */
+  --breakpoint-sm: 720px;
+  --breakpoint-md: 860px;
+  --container-shell: 1080px;
+  --container-note: 52ch;
+
+  /* Grid tracks are design values, so they live here rather than inline. */
+  --columns-split: 1.35fr 1fr;
+  --columns-row: 1fr 96px 110px 128px 16px;
+  --columns-row-compact: 1fr auto;
+
+  --size-check: 18px;
+  --size-dot: 8px;
+  --size-bar: 44px;
+  --size-caret-w: 7px;
+  --size-caret-h: 11px;
+  --size-tick-w: 11px;
+  --size-tick-h: 9px;
+  --size-hairline: 1px;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+    /* Award dollars sit in columns and change on interaction. Lining figures
+       keep them from jittering as digits swap. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  button {
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: var(--spacing-hair) solid var(--color-indigo);
+    outline-offset: var(--spacing-hair);
+    border-radius: var(--radius-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+
+   Grid tracks and transitions are expressed here rather than as bracketed
+   values in markup, so the arbitrary-value lint rule has nothing to forgive.
+   --------------------------------------------------------------------------- */
+
+@utility grid-single {
+  grid-template-columns: 1fr;
+}
+
+@utility grid-split {
+  grid-template-columns: var(--columns-split);
+}
+
+@utility grid-row-compact {
+  grid-template-columns: var(--columns-row-compact);
+}
+
+@utility grid-row-full {
+  grid-template-columns: var(--columns-row);
+}
+
+@utility transition-quick {
+  transition: all var(--duration-quick) var(--ease-standard);
+}
+
+@utility transition-base {
+  transition: all var(--duration-base) var(--ease-standard);
+}
+
+@utility transition-slow {
+  transition: transform var(--duration-slow) var(--ease-standard);
+}
