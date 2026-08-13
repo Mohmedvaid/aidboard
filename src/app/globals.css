@@ -131,15 +131,6 @@
   --columns-split: 1.35fr 1fr;
   --columns-row: 1fr 96px 110px 128px 16px;
   --columns-row-compact: 1fr auto;
-
-  --size-check: 18px;
-  --size-dot: 8px;
-  --size-bar: 44px;
-  --size-caret-w: 7px;
-  --size-caret-h: 11px;
-  --size-tick-w: 11px;
-  --size-tick-h: 9px;
-  --size-hairline: 1px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -228,4 +219,9 @@
 
 @utility transition-slow {
   transition: transform var(--duration-slow) var(--ease-standard);
+}
+
+/* A checkbox outline reads thin at 1px against an 18px box and heavy at 2px. */
+@utility border-hair {
+  border-width: var(--border-width-hair);
 }

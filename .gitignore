@@ -29,3 +29,6 @@ student-dashboard.html
 *.pem
 .vercel/
 *.tsbuildinfo
+
+# local dev server config
+.claude/

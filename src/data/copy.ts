@@ -18,10 +18,16 @@ export const COPY = {
 
   hero: {
     eyebrow: 'Money still in play',
-    heading: 'Your scholarship applications',
-    openApplications: (count: number): string =>
-      `${count} open application${count === 1 ? '' : 's'}`,
-    across: (openApplications: string): string => `Across ${openApplications}.`,
+    /**
+     * One sentence, held in three pieces because the count in the middle is
+     * set in ink against the rest of the line. The pieces are stored together
+     * so the sentence still reads as a sentence when it is reviewed.
+     */
+    across: {
+      lead: 'Across',
+      count: (count: number): string => `${count} open application${count === 1 ? '' : 's'}`,
+      trail: '.',
+    },
     blocked: (amount: string): string => `${amount} of it is sitting on someone else's desk.`,
     awarded: (amount: string): string => `${amount} already awarded.`,
   },
@@ -77,6 +83,10 @@ export const COPY = {
     label: 'Your applications',
     expand: (name: string): string => `Requirements for ${name}`,
     owedByYou: 'you',
+    /** Marks beside each requirement. Decorative: the strike-through and the
+        owner column carry the meaning for anyone who cannot see them. */
+    requirementDone: '✓',
+    requirementOutstanding: '○',
     submit: 'Submit application',
     submitLabel: (name: string): string => `Submit ${name}`,
     blocked: (owners: string): string => `Can't submit yet. ${owners} still owes you something.`,
