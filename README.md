@@ -1,10 +1,12 @@
 # AidBoard
 
+[![CI](https://github.com/Mohmedvaid/aidboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mohmedvaid/aidboard/actions/workflows/ci.yml)
+
 A one-page dashboard for students managing scholarship applications across multiple institutions.
 
 Take-home exercise, August 2026.
 
-**Live:** _(Vercel URL)_
+**Live:** [aidboard.vercel.app](https://aidboard.vercel.app)
 
 ---
 
