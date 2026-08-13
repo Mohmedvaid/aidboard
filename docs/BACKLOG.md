@@ -81,3 +81,6 @@ Recorded rather than acted on.
 | D-2 | Reminders are session-scoped; real behaviour needs a per-recommender cooldown |
 | D-3 | Adjacent money-bar segments cannot all sit 3:1 apart in luminance without breaking the palette's semantics. Resolved with a surface-coloured hairline between segments, so each fill is measured against the separator. |
 | D-4 | Two status fills clear 3:1 as fills but not 4.5:1 as text. Status tags therefore use soft backgrounds with ink labels. |
+| D-5 | No single label colour clears 4.5:1 across all five bar fills — white fails on the light ones, ink on the dark ones. The fills carry quantity; the legend beneath carries the figures in ink, and each segment names itself to a screen reader. |
+| D-6 | `--faint` and `--slate` were a shade light for AA (3.15:1 and 2.56:1). Darkened to #6F707E and #8E91A2. The hue is unchanged; only lightness moved. |
+| D-7 | Below 720px the table hides deadline, status, and caret, which removes them from the accessibility tree as well as the layout. A narrow-viewport reader loses status entirely. The fix is a stacked row rather than hidden columns, which is a layout decision the prototype has not made. |
