@@ -139,9 +139,13 @@ export default tseslint.config(
                 'components must not import from app. Data flows down: app → components → domain → data.',
             },
             {
-              group: ['@/data', '@/data/*'],
+              // Copy is a downward dependency and is imported directly; seed
+              // records are not. Applications enter at the route boundary and
+              // arrive as props, so a component can never be written against
+              // one particular student's data.
+              group: ['@/data/applications'],
               message:
-                'components must not import seed data directly. It enters through app and arrives as props.',
+                'components must not import seed records. They enter through app and arrive as props.',
             },
           ],
         },
