@@ -17,6 +17,8 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/**/*.test.{ts,tsx}',
+        // Test support, not product code. Measuring it would pad the number.
+        'src/**/test-factory.ts',
         // Type declarations and the seed module carry no branches to exercise;
         // counting them would let real logic hide behind a padded percentage.
         'src/domain/types.ts',
