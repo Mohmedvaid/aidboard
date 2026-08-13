@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# build output
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+
+# test output
+coverage/
+
+# environment
+.env
+.env.*
+!.env.example
+
+# the design reference, kept out of the build
+# student-dashboard.html is the settled prototype this app reimplements.
+# It stays on disk to check the result against, but it is not part of the
+# deliverable and must never be served from the public directory.
+student-dashboard.html
+
+# editor and os noise
+.DS_Store
+*.pem
+.vercel/
+*.tsbuildinfo
