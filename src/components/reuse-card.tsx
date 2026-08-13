@@ -45,11 +45,15 @@ export function ReuseCard({ candidates, adopted, onAdopt }: ReuseCardProps): Rea
         ))}
       </ul>
 
+      {/* aria-disabled, not disabled: the button stays focusable so the person
+          who pressed it keeps their place and hears what changed. */}
       <button
         type="button"
-        onClick={onAdopt}
-        disabled={adopted}
-        className="mt-2xl w-full rounded-lg bg-indigo px-xl py-lg text-sm font-semibold text-on-fill transition-quick hover:brightness-110 disabled:cursor-default disabled:bg-green disabled:brightness-100"
+        onClick={adopted ? undefined : onAdopt}
+        aria-disabled={adopted}
+        className={`mt-2xl w-full rounded-lg px-xl py-lg text-sm font-semibold text-on-fill transition-quick ${
+          adopted ? 'cursor-default bg-green' : 'bg-indigo hover:brightness-110'
+        }`}
       >
         {adopted ? COPY.reuse.started : COPY.reuse.start(candidates.length)}
       </button>
