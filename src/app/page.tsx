@@ -31,11 +31,7 @@ export default function Page(): ReactNode {
 
   return (
     <main className="mx-auto max-w-shell px-5xl pt-6xl pb-9xl">
-      <TopBar
-        studentName={STUDENT_NAME}
-        aidCycle={AID_CYCLE}
-        todayLabel={formatShortDate(today)}
-      />
+      <TopBar studentName={STUDENT_NAME} aidCycle={AID_CYCLE} todayLabel={formatShortDate(today)} />
 
       <Dashboard
         applications={SEED_APPLICATIONS}

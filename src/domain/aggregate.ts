@@ -81,9 +81,7 @@ export function openApplicationCount(applications: Application[]): number {
 export function percentagesByStatus(totals: DollarsByStatus): DollarsByStatus {
   const grandTotal = STATUS_PRECEDENCE.reduce((sum, status) => sum + totals[status], 0);
   if (grandTotal === 0) {
-    return Object.fromEntries(
-      STATUS_PRECEDENCE.map((status) => [status, 0]),
-    ) as DollarsByStatus;
+    return Object.fromEntries(STATUS_PRECEDENCE.map((status) => [status, 0])) as DollarsByStatus;
   }
 
   return Object.fromEntries(

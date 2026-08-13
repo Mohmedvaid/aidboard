@@ -24,7 +24,12 @@ export const SEED_APPLICATIONS: Application[] = [
     submitted: false,
     awarded: false,
     requirements: [
-      { id: 'rauner-statement', label: 'Personal statement (500 words)', owner: STUDENT, done: true },
+      {
+        id: 'rauner-statement',
+        label: 'Personal statement (500 words)',
+        owner: STUDENT,
+        done: true,
+      },
       {
         id: 'rauner-recommendation',
         label: 'Letter of recommendation',
@@ -143,9 +148,7 @@ export const SEED_APPLICATIONS: Application[] = [
     deadline: '2026-07-11',
     submitted: true,
     awarded: true,
-    requirements: [
-      { id: 'kaplan-form', label: 'Application form', owner: STUDENT, done: true },
-    ],
+    requirements: [{ id: 'kaplan-form', label: 'Application form', owner: STUDENT, done: true }],
   },
 ];
 

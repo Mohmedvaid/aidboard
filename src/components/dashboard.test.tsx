@@ -217,9 +217,7 @@ describe('the status filters', () => {
 
     const table = screen.getByRole('region', { name: 'Your applications' });
     expect(within(table).getByText('Rauner First-Generation Award')).toBeInTheDocument();
-    expect(
-      within(table).queryByText('Chicago Trades & Technology Grant'),
-    ).not.toBeInTheDocument();
+    expect(within(table).queryByText('Chicago Trades & Technology Grant')).not.toBeInTheDocument();
   });
 
   it('reports the active chip as pressed', async () => {
@@ -257,9 +255,7 @@ describe('the money bar', () => {
     await user.click(screen.getByRole('button', { name: 'Waiting on others, $5,000' }));
 
     const table = screen.getByRole('region', { name: 'Your applications' });
-    expect(
-      within(table).queryByText('Chicago Trades & Technology Grant'),
-    ).not.toBeInTheDocument();
+    expect(within(table).queryByText('Chicago Trades & Technology Grant')).not.toBeInTheDocument();
   });
 
   it('clears the filter when the active segment is clicked again', async () => {
@@ -296,9 +292,7 @@ describe('essay reuse', () => {
 
     await user.click(screen.getByRole('button', { name: 'Start all 1 with this essay' }));
 
-    expect(
-      screen.getByRole('button', { name: 'Mark done: Application form' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mark done: Application form' })).toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: 'Mark done: Community impact essay' }),
     ).not.toBeInTheDocument();

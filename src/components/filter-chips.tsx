@@ -36,7 +36,11 @@ export function FilterChips({
   ];
 
   return (
-    <div className="mt-7xl mb-xl flex flex-wrap gap-sm" role="group" aria-label={COPY.filters.legend}>
+    <div
+      className="mt-7xl mb-xl flex flex-wrap gap-sm"
+      role="group"
+      aria-label={COPY.filters.legend}
+    >
       {options.map(({ filter, label, count }) => (
         <button
           key={filter}

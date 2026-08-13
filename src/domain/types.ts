@@ -46,12 +46,7 @@ export interface Application {
  * of these at once — a submitted application still has requirements, an awarded
  * one is also submitted — so the order is the rule, not a display convenience.
  */
-export type ApplicationStatus =
-  | 'awarded'
-  | 'submitted'
-  | 'ready'
-  | 'waiting'
-  | 'progress';
+export type ApplicationStatus = 'awarded' | 'submitted' | 'ready' | 'waiting' | 'progress';
 
 /** An open award the student's existing essay already satisfies. */
 export interface ReuseCandidate {

@@ -237,7 +237,10 @@ describe('sortForDisplay', () => {
   });
 
   it('leaves the caller’s array untouched', () => {
-    const first = makeApplication({ name: 'First', requirements: [makeRequirement({ done: false })] });
+    const first = makeApplication({
+      name: 'First',
+      requirements: [makeRequirement({ done: false })],
+    });
     const second = makeApplication({ name: 'Second', awarded: true });
     const original = [first, second];
 

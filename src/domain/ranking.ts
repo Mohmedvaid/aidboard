@@ -82,10 +82,7 @@ export function sortForDisplay(applications: Application[], today: string): Appl
 }
 
 /** Applications matching the active filter. `all` passes everything through. */
-export function filterByStatus(
-  applications: Application[],
-  filter: StatusFilter,
-): Application[] {
+export function filterByStatus(applications: Application[], filter: StatusFilter): Application[] {
   if (filter === 'all') return applications;
 
   return applications.filter((application) => applicationStatus(application) === filter);
