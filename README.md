@@ -1,10 +1,12 @@
 # AidBoard
 
+[![CI](https://github.com/Mohmedvaid/aidboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mohmedvaid/aidboard/actions/workflows/ci.yml)
+
 A one-page dashboard for students managing scholarship applications across multiple institutions.
 
 Take-home exercise, August 2026.
 
-**Live:** _(Vercel URL)_
+**Live:** [aidboard.vercel.app](https://aidboard.vercel.app)
 
 ---
 
@@ -88,6 +90,22 @@ pnpm build
 `NEXT_PUBLIC_SITE_URL` is the deployed origin that the canonical link and the Open Graph URL resolve against. It is set for Vercel builds in [`vercel.json`](vercel.json), so it lives in version control and moves with the branch rather than sitting in a dashboard nobody reviews. Local builds fall back to `http://localhost:3000`.
 
 Point it at a custom domain by editing that one value. Preview deployments inherit the production origin deliberately: a preview should not advertise itself as the canonical copy, and Vercel already serves previews with `X-Robots-Tag: noindex`.
+
+## What is enforced, and where
+
+The standards in [`CLAUDE.md`](CLAUDE.md) are not honour-system. Each one fails something:
+
+| Standard | Enforced by |
+| --- | --- |
+| No hardcoded colours, sizes, or spacing | Tailwind's own scales are cleared in `@theme`, so `p-4` and `bg-blue-500` compile to nothing |
+| No arbitrary values as an escape hatch | ESLint rejects a bracketed value in any `className` |
+| No ambient clock below `src/app` | ESLint rejects `new Date()` and `Date.now()` outside the route boundary |
+| One-directional layer boundaries | ESLint rejects an import pointing back up the stack |
+| 80% coverage, 100% on `domain` and `lib` | Vitest exits non-zero on a threshold miss, failing CI |
+| Formatting | Prettier via a lint-staged pre-commit hook, staged files only |
+| Conventional Commits under 72 characters | commitlint via a commit-msg hook |
+
+[CI](.github/workflows/ci.yml) runs lint, build, and coverage on every push to `main` and every pull request.
 
 ## How this was built
 
