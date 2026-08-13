@@ -85,7 +85,9 @@ pnpm lint
 pnpm build
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the deployed origin so the canonical link and the Open Graph URL resolve against it. Without it the build falls back to `http://localhost:3000`.
+`NEXT_PUBLIC_SITE_URL` is the deployed origin that the canonical link and the Open Graph URL resolve against. It is set for Vercel builds in [`vercel.json`](vercel.json), so it lives in version control and moves with the branch rather than sitting in a dashboard nobody reviews. Local builds fall back to `http://localhost:3000`.
+
+Point it at a custom domain by editing that one value. Preview deployments inherit the production origin deliberately: a preview should not advertise itself as the canonical copy, and Vercel already serves previews with `X-Robots-Tag: noindex`.
 
 ## How this was built
 
