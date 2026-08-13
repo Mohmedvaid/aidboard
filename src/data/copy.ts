@@ -83,6 +83,10 @@ export const COPY = {
     label: 'Your applications',
     expand: (name: string): string => `Requirements for ${name}`,
     owedByYou: 'you',
+    /** Marks beside each requirement. Decorative: the strike-through and the
+        owner column carry the meaning for anyone who cannot see them. */
+    requirementDone: '✓',
+    requirementOutstanding: '○',
     submit: 'Submit application',
     submitLabel: (name: string): string => `Submit ${name}`,
     blocked: (owners: string): string => `Can't submit yet. ${owners} still owes you something.`,
