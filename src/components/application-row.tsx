@@ -52,6 +52,11 @@ export function ApplicationRow({
           onClick={() => onToggle(application.id)}
           aria-expanded={expanded}
           aria-controls={detailId}
+          /* The button wraps the whole row, so its text content would otherwise
+             become the heading's name: award, organisation, amount, deadline and
+             status run together as one string. This names what the control
+             actually does; the row's detail stays readable as text. */
+          aria-label={COPY.table.expand(application.name)}
           className="grid w-full grid-row-compact items-center gap-y-sm gap-x-2xl px-4xl py-3xl text-left transition-quick hover:bg-paper-hover sm:grid-row-full"
         >
           <span>

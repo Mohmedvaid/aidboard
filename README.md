@@ -72,6 +72,8 @@ Two things follow from that:
 - **Status is derived in one place.** An application can satisfy several conditions at once, so precedence is ordered: `awarded → submitted → lapsed → ready → blocked → in progress`. First match wins.
 - **The clock is injected, never read ambiently.** No `new Date()` below `src/app/`, enforced by lint. It is what makes date logic testable at its boundaries and keeps seed data from rotting.
 
+The date the route injects is the seed's own (`2026-08-12`), not the wall clock. The seed is a fixed scenario built around one specific day; reading the real clock would lapse its deadlines one at a time until the screen no longer showed what it was built to show. Injection is what makes that a one-line choice at the boundary rather than a rewrite.
+
 ## Running it
 
 ```bash
@@ -82,6 +84,8 @@ pnpm test:cov     # fails under 80%
 pnpm lint
 pnpm build
 ```
+
+Set `NEXT_PUBLIC_SITE_URL` to the deployed origin so the canonical link and the Open Graph URL resolve against it. Without it the build falls back to `http://localhost:3000`.
 
 ## How this was built
 

@@ -49,12 +49,20 @@ export function BlockerList({
                   {requirement.label} · {application.name}
                 </p>
 
+                {/* aria-disabled rather than disabled: a disabled button is
+                    removed from the tab order, so clicking this one would drop
+                    the user's focus to the top of the document at the exact
+                    moment it changed state and told them something. */}
                 <button
                   type="button"
-                  onClick={() => onRemind(requirement.id)}
-                  disabled={reminded}
+                  onClick={reminded ? undefined : () => onRemind(requirement.id)}
+                  aria-disabled={reminded}
                   aria-label={reminded ? undefined : COPY.blockers.remindLabel(requirement.owner)}
-                  className="mt-md rounded-lg border border-rule bg-card px-xl py-sm text-xs font-medium text-ink transition-quick hover:border-indigo hover:text-indigo disabled:cursor-default disabled:border-rule disabled:text-soft disabled:opacity-60 disabled:hover:border-rule disabled:hover:text-soft"
+                  className={`mt-md rounded-lg border border-rule bg-card px-xl py-sm text-xs font-medium transition-quick ${
+                    reminded
+                      ? 'cursor-default text-soft opacity-60'
+                      : 'text-ink hover:border-indigo hover:text-indigo'
+                  }`}
                 >
                   {reminded ? COPY.blockers.reminded : COPY.blockers.remind}
                 </button>

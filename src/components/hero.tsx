@@ -25,11 +25,16 @@ export function Hero({
 }: HeroProps): ReactNode {
   return (
     <div className="mb-2xl">
-      <p className="mb-lg text-2xs font-semibold tracking-caps text-soft uppercase">
-        {COPY.hero.eyebrow}
-      </p>
-      <h1 className="font-display text-figure font-semibold tracking-figure">
-        {formatMoney(dollarsInPlay)}
+      {/* The eyebrow is inside the heading, not above it. On its own the h1
+          would be a bare figure — "$24,800" tells somebody arriving at a
+          headings list nothing at all about what the number counts. */}
+      <h1>
+        <span className="mb-lg block text-2xs font-semibold tracking-caps text-soft uppercase">
+          {COPY.hero.eyebrow}
+        </span>
+        <span className="block font-display text-figure font-semibold tracking-figure">
+          {formatMoney(dollarsInPlay)}
+        </span>
       </h1>
       <p className="mt-md max-w-note text-base text-soft">
         {COPY.hero.across.lead}{' '}

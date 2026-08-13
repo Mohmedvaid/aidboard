@@ -128,13 +128,26 @@ describe('the do-next list', () => {
 });
 
 describe('reminding a recommender', () => {
-  it('confirms the reminder and stops the button being pressed twice', async () => {
+  it('confirms the reminder and will not send a second one', async () => {
     const user = userEvent.setup();
     renderDashboard([withBlocker()]);
 
     await user.click(screen.getByRole('button', { name: 'Send Prof. Ruiz a reminder' }));
 
-    expect(screen.getByRole('button', { name: 'Reminder sent today' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Reminder sent today' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+  });
+
+  it('leaves the confirmed button focusable, so the sender keeps their place', async () => {
+    const user = userEvent.setup();
+    renderDashboard([withBlocker()]);
+
+    const remind = screen.getByRole('button', { name: 'Send Prof. Ruiz a reminder' });
+    await user.click(remind);
+
+    expect(screen.getByRole('button', { name: 'Reminder sent today' })).toHaveFocus();
   });
 
   it('says so plainly when nobody is holding the student up', () => {
@@ -271,7 +284,10 @@ describe('essay reuse', () => {
 
     const table = screen.getByRole('region', { name: 'Your applications' });
     expect(within(table).getByText('Devlin Civic Leadership Award')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Added to your list' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Added to your list' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('brings the essay across as done, leaving only the form to do', async () => {
