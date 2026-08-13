@@ -15,7 +15,8 @@ import type { DollarsByStatus } from './types';
 const ready = (amount: number) =>
   makeApplication({ amount, requirements: [makeRequirement({ done: true })] });
 
-const waiting = (amount: number) => makeApplication({ amount, requirements: [makeOwedRequirement()] });
+const waiting = (amount: number) =>
+  makeApplication({ amount, requirements: [makeOwedRequirement()] });
 
 const inProgress = (amount: number) =>
   makeApplication({ amount, requirements: [makeRequirement({ done: false })] });

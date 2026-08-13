@@ -37,7 +37,12 @@ export function CaretIcon(): ReactNode {
       focusable="false"
       className="h-xl w-auto"
     >
-      <path d="M1.5 1L5.5 5.5L1.5 10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d="M1.5 1L5.5 5.5L1.5 10"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

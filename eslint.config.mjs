@@ -212,7 +212,16 @@ export default tseslint.config(
         {
           patterns: [
             {
-              group: ['@/app', '@/app/*', '@/components', '@/components/*', '@/domain', '@/domain/*', '@/data', '@/data/*'],
+              group: [
+                '@/app',
+                '@/app/*',
+                '@/components',
+                '@/components/*',
+                '@/domain',
+                '@/domain/*',
+                '@/data',
+                '@/data/*',
+              ],
               message:
                 'lib holds generic formatters with no product knowledge. It may not import from any other layer.',
             },

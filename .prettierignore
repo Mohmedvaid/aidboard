@@ -1,0 +1,10 @@
+.next/
+coverage/
+node_modules/
+pnpm-lock.yaml
+next-env.d.ts
+student-dashboard.html
+
+# Prose, not code. Prettier pads markdown tables to column width, which would
+# churn the settled documents for no gain and make every future doc edit noisy.
+*.md

@@ -53,10 +53,7 @@ function add(ids: readonly string[], id: string): readonly string[] {
   return ids.includes(id) ? ids : [...ids, id];
 }
 
-export function dashboardReducer(
-  state: DashboardState,
-  action: DashboardAction,
-): DashboardState {
+export function dashboardReducer(state: DashboardState, action: DashboardAction): DashboardState {
   switch (action.type) {
     case 'completeRequirement':
       return {

@@ -14,7 +14,13 @@ import {
 } from '@/domain/aggregate';
 import { MAX_VISIBLE_ACTIONS, URGENT_DEADLINE_DAYS } from '@/domain/constants';
 import { deadlineLabel } from '@/domain/deadlines';
-import { filterByStatus, isUrgent, rankActions, rankBlockers, sortForDisplay } from '@/domain/ranking';
+import {
+  filterByStatus,
+  isUrgent,
+  rankActions,
+  rankBlockers,
+  sortForDisplay,
+} from '@/domain/ranking';
 import { dashboardReducer, initialState } from '@/domain/reducer';
 import { liveApplications } from '@/domain/status';
 import type { Application, ApplicationStatus, ReuseCandidate, StatusFilter } from '@/domain/types';
@@ -91,7 +97,9 @@ export function Dashboard({
         totals={totals}
         percentages={percentages}
         activeFilter={state.filter}
-        onToggleStatus={(status: ApplicationStatus) => dispatch({ type: 'toggleFilter', filter: status })}
+        onToggleStatus={(status: ApplicationStatus) =>
+          dispatch({ type: 'toggleFilter', filter: status })
+        }
       />
 
       <div className="mt-9xl grid grid-single items-start gap-3xl md:grid-split">

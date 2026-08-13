@@ -27,10 +27,7 @@ export function ApplicationTable({
   onSubmit,
 }: ApplicationTableProps): ReactNode {
   return (
-    <section
-      aria-label={COPY.table.label}
-      className="rounded-xl border border-rule bg-card"
-    >
+    <section aria-label={COPY.table.label} className="rounded-xl border border-rule bg-card">
       {applications.length === 0 ? (
         <EmptyState title={COPY.table.emptyTitle} body={COPY.table.emptyBody} />
       ) : (

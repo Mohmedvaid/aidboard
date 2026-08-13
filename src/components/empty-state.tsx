@@ -13,9 +13,7 @@ export interface EmptyStateProps {
 export function EmptyState({ title, body }: EmptyStateProps): ReactNode {
   return (
     <p className="px-4xl py-7xl text-center text-sm text-soft">
-      <strong className="mb-xs block font-display text-base font-semibold text-ink">
-        {title}
-      </strong>
+      <strong className="mb-xs block font-display text-base font-semibold text-ink">{title}</strong>
       {body}
     </p>
   );

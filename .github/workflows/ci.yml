@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A second push to the same branch makes the first run's answer irrelevant,
+# so it is cancelled rather than left to finish against stale code.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: lint, build, coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # Installed before setup-node, because `cache: pnpm` needs the pnpm
+      # binary on PATH to locate the store it is being asked to cache.
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # --frozen-lockfile fails rather than silently resolving a new tree when
+      # the lockfile and package.json disagree. CI verifying a dependency set
+      # nobody committed would make the run meaningless.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # ESLint and tsc --noEmit. This is where the project's own rules are
+      # enforced: no arbitrary Tailwind values, no ambient clock below
+      # src/app, no import pointing back up the layer stack.
+      - name: Lint and typecheck
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      # Vitest exits non-zero when any threshold in vitest.config.ts is missed,
+      # so a coverage drop fails this step and the job with it. The floor is 80
+      # overall and 100 on src/domain and src/lib.
+      - name: Test with coverage
+        run: pnpm test:cov
